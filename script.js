@@ -18,6 +18,8 @@ document.addEventListener("mouseup", mouseUpEvent);
 
 document.querySelector(".clear").addEventListener("click", clearScreen);
 
+document.querySelector(".download").addEventListener("click", downloadCanvas);
+
 // Functions
 function colorClickEvent(event) {
   let color = event.target.getAttribute("data-color");
@@ -63,4 +65,25 @@ function draw(positionX, positionY) {
 function clearScreen() {
   context.setTransform(1, 0, 0, 1, 0, 0);
   context.clearRect(0, 0, context.canvas.width, context.canvas.height);
+}
+
+function downloadCanvas() {
+  // Save current content
+  const imageData = context.getImageData(0, 0, screen.width, screen.height);
+
+  // Draw the white background
+  context.globalCompositeOperation = "destination-over";
+  context.fillStyle = "#FFFFFF";
+  context.fillRect(0, 0, screen.width, screen.height);
+
+  // Generates the image
+  const link = document.createElement("a");
+  link.download = "my-drawing.jpg";
+  link.href = screen.toDataURL("image/jpeg", 1.0);
+  link.click();
+
+  // Restores the original canvas
+  context.clearRect(0, 0, screen.width, screen.height);
+  context.putImageData(imageData, 0, 0);
+  context.globalCompositeOperation = "source-over";
 }
