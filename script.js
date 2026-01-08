@@ -14,7 +14,7 @@ document.querySelectorAll(".color").forEach((item) => {
 
 screen.addEventListener("mousedown", mouseDownEvent);
 screen.addEventListener("mousemove", mouseMoveEvent);
-screen.addEventListener("mouseup", mouseUpEvent);
+document.addEventListener("mouseup", mouseUpEvent);
 
 document.querySelector(".clear").addEventListener("click", clearScreen);
 
